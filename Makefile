@@ -69,7 +69,7 @@ CFLAGS+= -Wno-unused-parameter
 .PHONY: fetch hash-helpers clean install check test up check-updates ls
 
 signify: ${LOCAL_SRCS} ${SRCS} ${INCL}
-	${CC} ${CFLAGS} -o $@ ${SRCS} ${LOCAL_SRCS}
+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ ${SRCS} ${LOCAL_SRCS}
 	cp src/usr.bin/signify/signify.1 .
 
 hash-helpers: ${HASH_HELPERS}
@@ -110,7 +110,7 @@ install: signify
 REGRESS_BZ_SRCS=  src/lib/libc/string/explicit_bzero.c
 REGRESS_BZ_SRCS+= src/regress/lib/libc/explicit_bzero/explicit_bzero.c
 explicit_bzero: ${REGRESS_BZ_SRCS}
-	${CC} ${CFLAGS} -o $@ ${REGRESS_BZ_SRCS}
+	${CC} ${CFLAGS} ${LDFLAGS} -o $@ ${REGRESS_BZ_SRCS}
 
 check: test
 
